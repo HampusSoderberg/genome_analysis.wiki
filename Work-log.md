@@ -1,0 +1,2 @@
+# Lab 1
+Set up my file structure, at least preliminary version. Got familiar with how to work on uppmax. Did a test run for genome assembly of the first 16 rows of pacbio raw data, which when well so lastly I started a full genome assembly on all the pacbio data.
