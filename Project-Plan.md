@@ -5,7 +5,9 @@ The aim of this project is to analyze the genome of the durian fruit. The fruit 
 ## What type of analyses will be used, by what software, and in what order? Do any of them create a potential time bottleneck? 
 
 ### 1. Genome assembly
-The genome assembly will be done with Pacbio data and the software Canu (17h, 4 cores). Since Pacbio tends to have a high rate of error the reads will be corrected using Illumina reads with the software Pilon (30 min, 2 cores). Further quality assessment will be done by using the software Trimmomatic, but only on one sample, and the quality of reads will be compared before and after Trimmomatic. 
+The genome assembly will be done with Pacbio data and the software Canu (17h, 4 cores). Since Pacbio tends to have a high rate of error the reads will be corrected using Illumina reads with the software Pilon (30 min, 2 cores). Further quality assessment will be done by using the software Trimmomatic, but only on one sample, and the quality of reads will be compared before and after Trimmomatic.
+
+The genome assembly will be aligned with BWA.
 
 ### 2. Transcriptome assembly
 The transcriptome assembly will be done with the software Trinity (5.5h, 4 cores).
