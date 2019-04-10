@@ -23,12 +23,12 @@ The annotation with Maker2 could also take quit a bit of time. Luckily this is a
 ## Time plan
 To make sure I manage my time properly I plan to at least follow the deadlines suggested in the lab manual. If something gets done earlier than great, but I will make sure not to fall behind that to ensure that I have enough time for the analysis. Which leaves me with the following deadlines:
 
-4/4-19: Finish the project plan
-12/4-19: Be done with the genome assembly
-24/4-19: Finish the transcriptome assembly
-2/5-19: Finish the genome annotation
-7/5-19: Finish the RNA mapping
-End of course: Be done with the analysis and submit the entire project.
+* 4/4-19: Finish the project plan
+* 12/4-19: Be done with the genome assembly
+* 24/4-19: Finish the transcriptome assembly
+* 2/5-19: Finish the genome annotation
+* 7/5-19: Finish the RNA mapping
+* End of course: Be done with the analysis and submit the entire project.
 
 ## What types of data will I be handling and how?
 At the time of writing this I do not know the size of the data, except that it will be large. The data will be DNA and RNA sequences, these will mostly be stored on a virtual machine on uppmax and some data might be temporarily stored on my personal computer if it's not to large and I want to do some work from home. The code I write and use will be stored on this github, where the version control will also occur. 
