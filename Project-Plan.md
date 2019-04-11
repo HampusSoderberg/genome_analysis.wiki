@@ -9,9 +9,6 @@ The genome assembly will be done with Pacbio data and the software Canu (17h, 4 
 
 The genome assembly will be aligned with BWA.
 
-## Assembly evaluation
-We will evaluate the assembly with BCFtools and MUMmerplot.
-
 ### 2. Transcriptome assembly
 The transcriptome assembly will be done with the software Trinity (5.5h, 4 cores).
 
