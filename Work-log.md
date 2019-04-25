@@ -9,3 +9,6 @@ Prepared the bwa output for use in pilon, see scripts. Ran the pilon with the al
 
 # Före påsk
 Had all files in the transcriptome data instead of just the relevant ones. Removed the symbolic link and redid it to only have data relevant to my project. Prepared bash script for running "trimmomatic" and ran it to trim the scaffolds that needed to be trimmed. 
+
+
+bowtie och tophat sen trinity.
