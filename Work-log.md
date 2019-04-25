@@ -7,7 +7,7 @@ Submitted the scripts made to github and started using git properly. Created ind
 # 11/4-19
 Prepared the bwa output for use in pilon, see scripts. Ran the pilon with the alignment from canu and the prepared bwa output.
 
-# Före påsk
+# 12/4-19
 Had all files in the transcriptome data instead of just the relevant ones. Removed the symbolic link and redid it to only have data relevant to my project. Prepared bash script for running "trimmomatic" and ran it to trim the scaffolds that needed to be trimmed. 
 
 
