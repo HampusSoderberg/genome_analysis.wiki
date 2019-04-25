@@ -10,5 +10,5 @@ Prepared the bwa output for use in pilon, see scripts. Ran the pilon with the al
 # 12/4-19
 Had all files in the transcriptome data instead of just the relevant ones. Removed the symbolic link and redid it to only have data relevant to my project. Prepared bash script for running "trimmomatic" and ran it to trim the scaffolds that needed to be trimmed. 
 
-
-bowtie och tophat sen sort med samtools och in i trinity.
+# 25/4-19
+Planned out what need to be done to finish the transcriptome assembly, which is: "bowtie" to index the transcriptomes,  "tophat" to align it to the genome sequence, then sort with samtools and finally use "trinity" to get a genome guided transcriptome assembly (since it's align to the genome with "tophat"). Note that all those steps should have been completed by yesterday to follow the plan so some intense work to catch up needs to be done.
