@@ -12,3 +12,6 @@ Had all files in the transcriptome data instead of just the relevant ones. Remov
 
 # 25/4-19
 Planned out what need to be done to finish the transcriptome assembly, which is: "bowtie" to index the genome sequence from pilon,  "tophat" to align it to the genome sequence, then merge and sort with samtools and finally use "trinity" to get a genome guided transcriptome assembly (since it's align to the genome with "tophat"). Note that all those steps should have been completed by yesterday to follow the plan so some intense work to catch up needs to be done.
+
+# 2/5-19
+Wrote a functioning script to run bowtie which indexed the genome sequence acquired from pilon.
