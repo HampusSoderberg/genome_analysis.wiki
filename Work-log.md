@@ -15,3 +15,6 @@ Planned out what need to be done to finish the transcriptome assembly, which is:
 
 # 2/5-19
 Wrote a functioning script to run bowtie which indexed the genome sequence acquired from pilon.
+
+# 21/5-19
+Wrote a script to run tophat to align the trimmed transciptome files to the indexed genome assembly, and submitted it.
