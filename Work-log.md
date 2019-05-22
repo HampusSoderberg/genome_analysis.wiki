@@ -21,3 +21,5 @@ Wrote a script to run tophat to align the trimmed transciptome files to the inde
 
 # 22/5-19
 Wrote and submitted a script for running samtools to merge and sort the aligned transciptome files from tophat in order to prepare them for trinity. Based on instructions given to us in class I merged the SRR6040092, SRR6040093, SRR6040095 and SRR6040096 scaffolds and left the others out. They were chosen to get one from leaf, roots, stem and aril(seed). 
+
+Also worked on a script to run trinity to perform the transcriptome assembly. However I can't really figure out what values I should use on two of the flags so I emailed Alejandro.
