@@ -18,3 +18,6 @@ Wrote a functioning script to run bowtie which indexed the genome sequence acqui
 
 # 21/5-19
 Wrote a script to run tophat to align the trimmed transciptome files to the indexed genome assembly, and submitted it.
+
+# 22/5-19
+Wrote and submitted a script for running samtools to merge and sort the aligned transciptome files from tophat in order to prepare them for trinity. Based on instructions given to us in class I merged the SRR6040092, SRR6040093, SRR6040095 and SRR6040096 scaffolds and left the others out. They were chosen to get one from leaf, roots, stem and aril(seed). 
