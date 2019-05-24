@@ -25,3 +25,4 @@ Wrote and submitted a script for running samtools to merge and sort the aligned 
 Also worked on a script to run trinity to perform the transcriptome assembly. I used --max_memory 15G from a recommendation I found stating that you should use the minimum 15-20G if you're sharing memory with others and don't want to use up to much resources. I decided to guess the maximum intron length as 90000 based on the original paper mentioning "Theobroma cacao" as a relative of the durian fruit and I found that according to "NCBI Theobroma cacao Annotation Release 100" (https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Theobroma_cacao/100/) it has a maximum intron length of just about 90000.
 
 # 23/5-19
+Trinity was finished so in order to do the genome annotation I started the process of running "Maker". The run script was finished and the batch job submitted.
