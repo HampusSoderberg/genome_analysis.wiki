@@ -26,3 +26,6 @@ Also worked on a script to run trinity to perform the transcriptome assembly. I 
 
 # 23/5-19
 Trinity was finished so in order to do the genome annotation I started the process of running "Maker". The run script was finished and the batch job submitted.
+
+# 24/5-19
+Prepared the output from the first maker run for the second maker run by training the hmm with SNAP. Started a new maker run again. All commands used can be found in the maker folder among the code. 
