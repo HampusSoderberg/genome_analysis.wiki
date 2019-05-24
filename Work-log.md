@@ -29,3 +29,5 @@ Trinity was finished so in order to do the genome annotation I started the proce
 
 # 24/5-19
 Prepared the output from the first maker run for the second maker run by training the hmm with SNAP. Started a new maker run again. All commands used can be found in the maker folder among the code. 
+
+In the mean time I want to create a pipeline for the differential expression analysis and make sure that I can get results even if I can't get all the maker steps to work. To accomplish this I will begin the differential expression analysis with the result of the first maker run. And if it works I will later redo the steps with the better output from multiple maker runs. So I began by writing a script that sorted the output of tophat called "sort_tophat_output.sh". 
