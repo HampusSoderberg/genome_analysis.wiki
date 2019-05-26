@@ -42,7 +42,7 @@ With that done I wrote a script to run the differential expression analysis with
 # 26/5-19
 Wrote a R script that performs the differential expression analysis using DESeq2, which was done and ran locally. The results was plotted into a heatmap and pcr.
 
-
+Also want to run more quality assessments, specifically: quast (quality control of genome assembly), fastqc (quality control of illumina transcriptome samples before and after trimming to compare), eggnog (Look at proteins).
 
 
 
