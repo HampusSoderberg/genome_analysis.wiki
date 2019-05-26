@@ -20,7 +20,7 @@ Wrote a functioning script to run bowtie which indexed the genome sequence acqui
 Wrote a script to run tophat to align the trimmed transciptome files to the indexed genome assembly, and submitted it.
 
 # 22/5-19
-Wrote and submitted a script for running samtools to merge and sort the aligned transciptome files from tophat in order to prepare them for trinity. Based on instructions given to us in class I merged the SRR6040092, SRR6040093, SRR6040095 and SRR6040096 scaffolds and left the others out. They were chosen to get one from leaf, roots, stem and aril(seed). 
+Wrote and submitted a script for running samtools to merge and sort the aligned transciptome files from tophat in order to prepare them for trinity. Based on instructions given to us in class I merged the SRR6040092, SRR6040093, SRR6040096 and SRR6040097 scaffolds and left the others out. They were chosen to get one from leaf, roots, stem and aril(seed). 
 
 Also worked on a script to run trinity to perform the transcriptome assembly. I used --max_memory 15G from a recommendation I found stating that you should use the minimum 15-20G if you're sharing memory with others and don't want to use up to much resources. I decided to guess the maximum intron length as 90000 based on the original paper mentioning "Theobroma cacao" as a relative of the durian fruit and I found that according to "NCBI Theobroma cacao Annotation Release 100" (https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Theobroma_cacao/100/) it has a maximum intron length of just about 90000.
 
