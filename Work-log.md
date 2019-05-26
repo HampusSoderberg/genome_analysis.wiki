@@ -33,3 +33,11 @@ Prepared the output from the first maker run for the second maker run by trainin
 In the mean time I want to create a pipeline for the differential expression analysis and make sure that I can get results even if I can't get all the maker steps to work. To accomplish this I will begin the differential expression analysis with the result of the first maker run. And if it works I will later redo the steps with the better output from multiple maker runs. So I began by writing a script that sorted the output of tophat called "sort_tophat_output.sh" which I ran, failed, fixed and ran successfully. 
 
 I also got the output from the second maker run back and it seemed fine with 810 genes and no errors. So I created a backup then repeated the snap hmm training and started a third maker run. And that finished successfully, third run changed nothing obvious, still 810 genes, 110 warnings, 0 errors.
+
+# 25/5-19
+Cleaned up my file structure. Created a copy of the run folder and output of the third maker run to continue for use with the differential expression analysis while i can continue further with the maker pipeline in the original directory. This is because I want to get a result and create a pipeline to get my result and if I have time I will redo those steps with a further trained maker results. I also created a copy of the .gff file from my third maker run in the analysis section, and created a converted .gtf version of that file to run htseq on.
+
+With that done I wrote a script to run the differential expression analysis with htseq on the genome assembly and all the transcriptomes mapped to the genome assemblies separately. That script was submitted and ran successfully, eventually.
+
+
+
