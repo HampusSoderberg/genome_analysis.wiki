@@ -39,5 +39,10 @@ Cleaned up my file structure. Created a copy of the run folder and output of the
 
 With that done I wrote a script to run the differential expression analysis with htseq on the genome assembly and all the transcriptomes mapped to the genome assemblies separately. That script was submitted and ran successfully, eventually.
 
+# 26/5-19
+Wrote a R script that performs the differential expression analysis using DESeq2, which was done and ran locally. The results was plotted into a heatmap and pcr.
+
+
+
 
 
