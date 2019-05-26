@@ -44,5 +44,8 @@ Wrote a R script that performs the differential expression analysis using DESeq2
 
 Also want to run more quality assessments, specifically: quast (quality control of genome assembly), fastqc (quality control of illumina transcriptome samples before and after trimming to compare), eggnog (Look at proteins).
 
+Ran QUAST at http://quast.bioinf.spbau.ru/ and downloaded the report locally.
+
+Created a sbatch script to run fastqc and submitted it successfully and got the output. The output looks mostly as expected, a noticeable quality improvement when trimming the reads. Although the quality of untrimmed was higher than I expected.  
 
 
