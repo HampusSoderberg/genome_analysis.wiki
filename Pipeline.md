@@ -43,11 +43,17 @@ And lastly it needed to be indexed, again using "samtools".
 With that done everything is ready to be improved with pilon, which was done with the following command.
 
 `pilon \`
+
 `--genome /home/haso0365/analysis/genome_assembly/canu/canu_genome_assembly.contigs.fasta \`
+
 `--bam /home/haso0365/analysis/bwa_alignment/bwa_output_sorted.bam \`
+
 `--diploid \`
+
 `--threads 2 \`
+
 `--output pilon_output \`
+
 `--outdir /home/haso0365/analysis/genome_assembly/pilon \`
 
 Now the genome assembly is finished.
