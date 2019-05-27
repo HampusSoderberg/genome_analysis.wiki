@@ -44,3 +44,15 @@ With that done everything is ready to be improved with pilon, which was done wit
 
 Now the genome assembly is finished.
 
+## 2.4 Step 2.Transcriptome assembly
+To be able to analyze the transcriptome a transcriptome assembly needs to be done. Since the genome assembly had already been done it was decided to do a genome guided transcriptome assembly. For this to be possible both the genome assembly and the transcriptome needed some preparation.
+
+### 2.4.1 Preparing the genome assembly
+The genome assembly needed to be indexed in order for the genome guided transcriptome assembly to work. This was done with the software "bowtie", the commands used for that them were as follows:
+
+`module load bioinfo-tools`
+`module load bowtie2`
+
+`bowtie2-build \`
+	`/home/haso0365/analysis/genome_assembly/pilon/pilon_output.fasta \`
+`indexed_genome`
