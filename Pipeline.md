@@ -16,7 +16,8 @@ The code written and used in this project can also be found on this github page.
 ## 2.3 Step 1. Genome assembly
 To do the genome assembly a _de novo_ whole-genome shotgun assembly was performed with the software "Canu". 
 
-`#!/bin/bash -l
+`
+#!/bin/bash -l
 
 #SBATCH -A g2019003
 #SBATCH -p core
@@ -35,6 +36,7 @@ canu \
 	-p canu_genome_assembly \
 	-d /home/haso0365/analysis/genome_assembly/canu \
 	genomeSize=36M \
--pacbio-raw /home/haso0365/data/raw_data/pacbio/SRR6037732_scaffold_11.fq.gz`
+-pacbio-raw /home/haso0365/data/raw_data/pacbio/SRR6037732_scaffold_11.fq.gz
+`
 
 canu, align short read BWA, pilon
