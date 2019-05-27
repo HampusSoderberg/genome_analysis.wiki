@@ -40,21 +40,7 @@ And lastly it needed to be indexed, again using "samtools".
 
 (A quick authors note: These oneliners are saved in a script on my code page, however for some reason i had the (quite dumb) idea of writing it in a general way, i.e with "filename.sam" and such instead of my specific file names. From a note in my pilon commands script I do think that this is because I forgot to save these commands at the time I did them, and then later added them as general "this is how you do it" lines. For this pipeline I looked at my file structure to write them as they should be.)
 
-With that done everything is ready to be improved with pilon, which was done with the following command.
-
-`pilon \`
-
-`--genome /home/haso0365/analysis/genome_assembly/canu/canu_genome_assembly.contigs.fasta \`
-
-`--bam /home/haso0365/analysis/bwa_alignment/bwa_output_sorted.bam \`
-
-`--diploid \`
-
-`--threads 2 \`
-
-`--output pilon_output \`
-
-`--outdir /home/haso0365/analysis/genome_assembly/pilon \`
+With that done everything is ready to be improved with pilon, which was done with the following command: https://github.com/HampusSoderberg/genome_analysis/blob/master/pilon_command.sh
 
 Now the genome assembly is finished.
 
