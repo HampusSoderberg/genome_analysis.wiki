@@ -56,5 +56,52 @@ As mentioned previously most of the transcriptomes were already trimmed in the d
 When all the transcriptome sequences were trimmed the needed to be aligned to the genome assembly in order for the genome guided transciptome assembly to work properly, this was done with "tophat". The tophat script was submitted as an sbatch and the script can be seen here https://github.com/HampusSoderberg/genome_analysis/blob/master/tophat.sh
 
 Two final steps needed to be done before the transcriptome files were ready. They needed to be merged into one, and then sorted. Both of these steps were done with "samtools" and also in the same script which was submitted as an sbatch. The script can be seen here https://github.com/HampusSoderberg/genome_analysis/blob/master/merge_and_sort.sh. In these steps only 4 of the transcriptome files were chosen to go forward with: SRR6040092 (leaf), SRR6040093 (roots), SRR6040096 (stem) and SRR6040097 (aril). This was done since there had been issues running trinity and this resolved some of those issues. The specific choices was made to represent each part of the fruit that we had a sequences for, i.e leaf, root, stem and aril.
- 
+
+### 2.4.3 Running the genome guided transcriptome assembly
 At this stage everything is finally ready for the actual genome guided transcriptome assembly to be performed, which was done with "trinity". As stated before it uses both the genome assembly and the transcriptome as input. Trinity also requires a few more parameters and one in particular felt worth noting in this pipeline since it may be a source of errors, this flag is --genome_guided_max_intron which refers to the max length of introns. In this run it was set to 90000 based on "Theobroma cacao" (which is related to the durian fruit) had roughly a 90000 max intron length, which made it the best guess to be found. In the end it seems like this did not have a noteworthy impact, but since the number could be way off it felt worth mentioning anyway. The max intron length for "Theobroma cacao" was found here https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Theobroma_cacao/100/. The script to run trinity was submitted as an sbatch and can be seen here: https://github.com/HampusSoderberg/genome_analysis/blob/master/trinity.sh
+
+## 2.5 Genome annotation
+With the transcriptome and genome assemblies done it was time to work on the genome annotation, for this "Maker2" would be used. The Maker pipeline used takes its inspiration here https://reslp.github.io/blog/My-MAKER-Pipeline/, although not everything in that pipeline was done. The pipeline goes in cycles of performing Maker, training with "snap", and again performing maker. This is explained in further detail below.
+
+The maker runs and commands used between have their own directory in the code section. This directory at its current state only reflect the last maker run. Note that not all the files that are actually in that directory are on github, only the ones that felt relevant to upload. In the maker directory the sbatch run script, which has been the same for all maker runs, can be found. A direct link to that script: https://github.com/HampusSoderberg/genome_analysis/blob/master/maker/maker_run.sh. The file where settings changed is the "maker_opts.ctl" file.
+
+An authors note is that I made a mistake here and forgot to save the "maker_opts.ctl" file from each individual run, so I only have the last version from the third maker run (which is the same as in the second run). However after each run of maker I did copy a backup of the output. So from that I have the "maker_opts.log" file, so I uploaded those to the github page and will link them at the appropriate times below. Those seem to contain all the relevant information except that the beginning of the paths are changed so they start with "/domus/h1/haso0365/..." instead of "/home/haso0365/" as I wrote. I do not know if that change is made by maker or UPPMAX, but hopefully that is fine.
+
+### 2.5.1 The first Maker2 run
+The first run begins with some set up. First the command seen below which creates all of the .ctl (control) files needed.
+
+`maker -CTL`
+
+The file that was altered for this specific maker run was the "maker_opts.ctl" file. As explained above I do not have that file anymore but I have the log file here: https://github.com/HampusSoderberg/genome_analysis/blob/master/maker_opts_first_run.log.
+
+After making the relevant changes to the "maker_opts.ctl" file the first maker run was started using the run script linked above.
+
+### 2.5.2 The second Maker2 run
+Before being able to run maker for the second time some preparation needed to be done. The goal is to train the gene predictor SNAP to create an hmm model before the new run. To do that the results from the first run needed to be 
+*Extracted 
+*Files for snap generated *Validate said files 
+*Remove potential errors and re-validate 
+*Create remaining files for SNAP
+*And finally train SNAP
+
+Worth noting here is that the validation found 1052 genes, 323 warning, and 2 errors. The errors was removes so the re-validation found 1050 genes, 321 warnings, and 0 errors. All of the commands used for these steps can be found here: https://github.com/HampusSoderberg/genome_analysis/blob/master/maker/prepare_for_second_maker.sh.
+
+With that done the "maker_opts.ctl" file was slightly altered and can be seen here: https://github.com/HampusSoderberg/genome_analysis/blob/master/maker_opts_second_run.log. After that maker was started again with the same run script as before.
+
+### 2.5.3 The third, and final, Maker2 run
+The preparation for this run was almost the exact same as the preparation for the second run with one exception. The validation of the result from the second run found 810 genes, 110 warnings, and 0 errors. This means that the commands to remove the errors, as seen below, was not used at all. But otherwise the commands are the same. 
+
+`# Identify errors:`
+`cat snap_validate_output.txt | grep "error"`
+
+`# Remove errors:`
+`grep -vwE "MODEL491" genome.ann > genome.ann2`
+`grep -vwE "MODEL1046" genome.ann2 > genome.ann3`
+
+`# See if errors are fixed:`
+`fathom genome.ann3 genome.dna -validate`
+`rm genome.ann2 genome.ann`
+`mv genome.ann3 genome.ann`
+
+After the preparation for the third run it was executed in the same manner as the second. The results of this run are what was used for further analysis in the rest of the pipeline. The validation of this result showed the same as the validation of the second run, i.e 810 genes, 110 warnings, and 0 errors.
+
