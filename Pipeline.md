@@ -26,10 +26,30 @@ First the genome assembly from the previous step was aligned to the short paired
 
 Secondly, and finally, the software "Pilon" was used to improve the quality of the assembly. Pilon is a software that improves assemblies with the help of alignments to the assembly. It improves single base differences, small indels, larger indels or block substitution events, gap filling, and identifies local missassemblies. 
 
-However before Pilon could be used the output of the bwa alignment, which is a .sam file, needed to be prepared. The first step was to convert it into a .bam file.
+However before Pilon could be used the output of the bwa alignment, which is a .sam file, needed to be prepared. The first step was to convert it into a .bam file, which was done with "samtools".
 
 `samtools view -S -b bwa_output.sam > bwa_output.bam`
 
-It then 
+It then needed to be sorted, again using "samtools".
+
+`samtools sort bwa_output.bam > bwa_output_sorted.bam`
+
+And lastly it needed to be indexed, again using "samtools".
+
+`samtools index bwa_output_sorted.bam`
+
+(A quick authors note: These oneliners are saved in a script on my code page, however for some reason i had the (quite dumb) idea of writing it in a general way, i.e with "filename.sam" and such instead of my specific file names. From a note in my pilon commands script I do think that this is because I forgot to save these commands at the time I did them, and then later added them as general "this is how you do it" lines. For this pipeline I looked at my file structure to write them as they should be.)
+
+With that done everything is ready to be improved with pilon, which was done with the following command.
+
+`pilon \`
+`--genome /home/haso0365/analysis/genome_assembly/canu/canu_genome_assembly.contigs.fasta \`
+`--bam /home/haso0365/analysis/bwa_alignment/bwa_output_sorted.bam \`
+`--diploid \`
+`--threads 2 \`
+`--output pilon_output \`
+`--outdir /home/haso0365/analysis/genome_assembly/pilon \`
+
+
  
 canu, align short read BWA, pilon
