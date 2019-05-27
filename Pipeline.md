@@ -14,27 +14,6 @@ Before explaining and reviewing these steps it is worth noting the working envir
 The code written and used in this project can also be found on this github page. This was used to handle version control in an easy way since work was done on remote servers as well as locally. Also this provided a good backup of all code since working on remote servers, such as UPPMAX, you can never be to careful in case some crash occurs and files are lost.
 
 ## 2.3 Step 1. Genome assembly
-To do the genome assembly a _de novo_ whole-genome shotgun assembly was performed with the software "Canu". 
-
-`#!/bin/bash -l`
-
-`#SBATCH -A g2019003`
-`#SBATCH -p core`
-`#SBATCH -n 4`
-`#SBATCH -t 20:00:00`
-`#SBATCH -J canu_alignment`
-`#SBATCH --mail-type=ALL`
-`#SBATCH --mail-user hampus.soderberg.0361@student.uu.se`
-
-`# Load modules`
-`module load bioinfo-tools`
-`module load canu/1.7`
-
-`# Commands`
-`canu \`
-`	-p canu_genome_assembly \`
-`	-d /home/haso0365/analysis/genome_assembly/canu \`
-`	genomeSize=36M \`
-`-pacbio-raw /home/haso0365/data/raw_data/pacbio/SRR6037732_scaffold_11.fq.gz`
+To do the genome assembly a _de novo_ whole-genome shotgun assembly was performed with the software "Canu". The script for this can be found in the code section or here: https://github.com/HampusSoderberg/genome_analysis/blob/master/canu_batch_script.sh
 
 canu, align short read BWA, pilon
