@@ -50,6 +50,5 @@ With that done everything is ready to be improved with pilon, which was done wit
 `--output pilon_output \`
 `--outdir /home/haso0365/analysis/genome_assembly/pilon \`
 
+Now the genome assembly is finished.
 
- 
-canu, align short read BWA, pilon
