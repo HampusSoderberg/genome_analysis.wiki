@@ -124,3 +124,16 @@ With the annotated .gtf file as well as the aligned and sorted transcriptome fil
 ### 2.6.2 Executing the final differential expression analysis
 As mentioned before this was done in R with the library "DESeq2". It required only the read counts from the previous step, the script is seen here: https://github.com/HampusSoderberg/genome_analysis/blob/master/plot.R.
 
+## 2.7 Quality controls
+Quality controls are of course an important step in any pipeline such as this one. One could argue that a few of the following controls should have been done much earlier in the pipeline, and I would probably agree. But with stress and inexperience a few mistake was made during this project, and this was one. Some quality controls were nonetheless performed, and they are represented below.
+
+### 2.7.1  Quality control of the genome assembly
+To assess the quality of the genome assembly it was uploaded to an online service called QUAST. It found a total of 744 contigs, where the original article states that it should only be 1. So there is a problem here. How big and how damning of a problem, I do not know. 
+
+### 2.7.2 Quality comparison of the transcriptomes
+A quality control of the transcriptomes was also performed. A comparison between the quality before trimming and after was performed on the pair that lacked trimming. The output looks mostly as expected, a noticeable quality improvement when trimming the reads. Although the quality of untrimmed was higher than I expected.
+
+## 2.8 Biological conclusions
+To try and draw some biological conclusions we needed to take a closer look on the amino acid sequences produced by "Maker2" and perform some functional annotation. This was done with the online software "eggNOG-mapper", which performs functional annotation based on fast orthology assignments using clusters and phylogenies.
+
+### This is not the conclusions section but I will draw some anyway because I need to work on the presentation
