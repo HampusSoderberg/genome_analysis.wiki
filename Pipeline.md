@@ -92,16 +92,35 @@ With that done the "maker_opts.ctl" file was slightly altered and can be seen he
 The preparation for this run was almost the exact same as the preparation for the second run with one exception. The validation of the result from the second run found 810 genes, 110 warnings, and 0 errors. This means that the commands to remove the errors, as seen below, was not used at all. But otherwise the commands are the same. 
 
 `# Identify errors:`
+
 `cat snap_validate_output.txt | grep "error"`
 
 `# Remove errors:`
+
 `grep -vwE "MODEL491" genome.ann > genome.ann2`
+
 `grep -vwE "MODEL1046" genome.ann2 > genome.ann3`
 
 `# See if errors are fixed:`
+
 `fathom genome.ann3 genome.dna -validate`
+
 `rm genome.ann2 genome.ann`
+
 `mv genome.ann3 genome.ann`
 
 After the preparation for the third run it was executed in the same manner as the second. The results of this run are what was used for further analysis in the rest of the pipeline. The validation of this result showed the same as the validation of the second run, i.e 810 genes, 110 warnings, and 0 errors.
+
+## 2.6 Differential expression analysis
+With the annotation complete it was time to move on to the differential gene expression. This consist of two steps, preparation and the actual execution. The preparation is to count all the reads, for this "htseq" was used. This checks how many mRNA reads that are mapped to every gene, i.e we can see how much they are expressed. And the second step is a more complex analysis that was performed in R with the "DESeq2" library.
+
+### 2.6.1 Preparation
+As mentioned above all the reads needed to be counted. To do this we needed the transcriptome sequences aligned to the genome assembly, i.e the tophat output, to be sorted. This had been done previously, but in a script that also merged they are not suppose to be here. So a new script was made to only sort these transcriptome sequences, again with "samtools", the script is seen here: https://github.com/HampusSoderberg/genome_analysis/blob/master/sort_tophat_output.sh.
+
+We also needed the resulting annotation file from the third Maker2 run, in this case the .gff file, for "htseq" to be able to count. However we needed it in .gtf format so it was converted, at the moment I have misplaced this command but hopefully I have replaced this with the actual command by the deadline. 
+
+With the annotated .gtf file as well as the aligned and sorted transcriptome files the "htseq" count could be performed, which was done with this script: https://github.com/HampusSoderberg/genome_analysis/blob/master/htseq.sh.
+
+### 2.6.2 Executing the final differential expression analysis
+As mentioned before this was done in R with the library "DESeq2". It required only the read counts from the previous step, the script is seen here: https://github.com/HampusSoderberg/genome_analysis/blob/master/plot.R.
 
