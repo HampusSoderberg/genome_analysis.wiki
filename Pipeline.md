@@ -48,11 +48,13 @@ Now the genome assembly is finished.
 To be able to analyze the transcriptome a transcriptome assembly needs to be done. Since the genome assembly had already been done it was decided to do a genome guided transcriptome assembly. For this to be possible both the genome assembly and the transcriptome needed some preparation.
 
 ### 2.4.1 Preparing the genome assembly
-The genome assembly needed to be indexed in order for the genome guided transcriptome assembly to work. This was done with the software "bowtie", the commands used for that them were as follows:
+The genome assembly needed to be indexed in order for the genome guided transcriptome assembly to work. This was done with the software "bowtie", the commands used for that can be seen here https://github.com/HampusSoderberg/genome_analysis/blob/master/bowtie.sh 
 
-`module load bioinfo-tools`
-`module load bowtie2`
+### 2.4.2 Preparing the transcriptomes
+As mentioned previously most of the transcriptomes were already trimmed in the data that we had, but not all of them. This meant that the rest also had to be trimmed to ensure good quality. To do this "trimmomatic" was used. The commands used for that can be found here https://github.com/HampusSoderberg/genome_analysis/blob/master/trimmomatic_command.sh
 
-`bowtie2-build \`
-	`/home/haso0365/analysis/genome_assembly/pilon/pilon_output.fasta \`
-`indexed_genome`
+When all the transcriptome sequences were trimmed the needed to be aligned to the genome assembly in order for the genome guided transciptome assembly to work properly, this was done with "tophat". The tophat script was submitted as an sbatch and the script can be seen here https://github.com/HampusSoderberg/genome_analysis/blob/master/tophat.sh
+
+Two final steps needed to be done before the transcriptome files were ready. They needed to be merged into one, and then sorted. Both of these steps were done with "samtools" and also in the same script which was submitted as an sbatch. The script can be seen here https://github.com/HampusSoderberg/genome_analysis/blob/master/merge_and_sort.sh. In these steps only 4 of the transcriptome files were chosen to go forward with: SRR6040092 (leaf), SRR6040093 (roots), SRR6040096 (stem) and SRR6040097 (aril). This was done since there had been issues running trinity and this resolved some of those issues. The specific choices was made to represent each part of the fruit that we had a sequences for, i.e leaf, root, stem and aril.
+ 
+At this stage everything is finally ready for the actual genome guided transcriptome assembly to be performed, which was done with "trinity". As stated before it uses both the genome assembly and the transcriptome as input. Trinity also requires a few more parameters and one in particular felt worth noting in this pipeline since it may be a source of errors, this flag is --genome_guided_max_intron which refers to the max length of introns. In this run it was set to 90000 based on "Theobroma cacao" (which is related to the durian fruit) had roughly a 90000 max intron length, which made it the best guess to be found. In the end it seems like this did not have a noteworthy impact, but since the number could be way off it felt worth mentioning anyway. The max intron length for "Theobroma cacao" was found here https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Theobroma_cacao/100/. The script to run trinity was submitted as an sbatch and can be seen here: https://github.com/HampusSoderberg/genome_analysis/blob/master/trinity.sh
