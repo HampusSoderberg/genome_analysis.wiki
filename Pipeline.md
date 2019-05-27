@@ -32,9 +32,9 @@ To do the genome assembly a _de novo_ whole-genome shotgun assembly was performe
 
 `# Commands`
 `canu \`
-	`-p canu_genome_assembly \`
-	`-d /home/haso0365/analysis/genome_assembly/canu \`
-	`genomeSize=36M \`
+`	-p canu_genome_assembly \`
+`	-d /home/haso0365/analysis/genome_assembly/canu \`
+`	genomeSize=36M \`
 `-pacbio-raw /home/haso0365/data/raw_data/pacbio/SRR6037732_scaffold_11.fq.gz`
 
 canu, align short read BWA, pilon
