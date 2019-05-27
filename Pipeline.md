@@ -24,6 +24,10 @@ Since the genome assembly are based on long reads from Pacbio, it is quite safe 
 
 First the genome assembly from the previous step was aligned to the short paired end Illumina reads, since these have a better quality. This was done using the software "bwa" and the sbatch script for that can be found in the code section or here: https://github.com/HampusSoderberg/genome_analysis/blob/master/bwa_alignment.sh 
 
-Secondly, and finally, the software "Pilon" was used to improve the quality of the assembly.
+Secondly, and finally, the software "Pilon" was used to improve the quality of the assembly. Pilon is a software that improves assemblies with the help of alignments to the assembly. It improves single base differences, small indels, larger indels or block substitution events, gap filling, and identifies local missassemblies. 
+
+However before Pilon could be used the output of the bwa alignment, which is a .sam file, needed to be prepared. The first step was to convert it into a .bam file.
+`samtools view -S -b bwa_output.sam > bwa_output.bam`
+It then 
  
 canu, align short read BWA, pilon
