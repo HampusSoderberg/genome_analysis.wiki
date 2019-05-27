@@ -14,6 +14,16 @@ Before explaining and reviewing these steps it is worth noting the working envir
 The code written and used in this project can also be found on this github page. This was used to handle version control in an easy way since work was done on remote servers as well as locally. Also this provided a good backup of all code since working on remote servers, such as UPPMAX, you can never be to careful in case some crash occurs and files are lost.
 
 ## 2.3 Step 1. Genome assembly
-To do the genome assembly a _de novo_ whole-genome shotgun assembly was performed with the software "Canu". The script for this can be found in the code section or here: https://github.com/HampusSoderberg/genome_analysis/blob/master/canu_batch_script.sh
+The first step for this project is the genome assembly, it's the basis of the research and is needed for most of the other analyses.
 
+### 2.3.1 Genome assembly with "Canu"
+To do the genome assembly a _de novo_ whole-genome shotgun assembly was performed with the software "Canu". The sbatch script for this can be found in the code section or here: https://github.com/HampusSoderberg/genome_analysis/blob/master/canu_batch_script.sh 
+
+### 2.3.2 Correcting the genome assembly
+Since the genome assembly are based on long reads from Pacbio, it is quite safe to assume that the quality is lacking. So to resolve that issue the genome assembly was corrected, which required two different steps.
+
+First the genome assembly from the previous step was aligned to the short paired end Illumina reads, since these have a better quality. This was done using the software "bwa" and the sbatch script for that can be found in the code section or here: https://github.com/HampusSoderberg/genome_analysis/blob/master/bwa_alignment.sh 
+
+Secondly, and finally, the software "Pilon" was used to improve the quality of the assembly.
+ 
 canu, align short read BWA, pilon
