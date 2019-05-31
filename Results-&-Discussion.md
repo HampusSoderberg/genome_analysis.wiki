@@ -14,6 +14,10 @@ However the quality of the assembly may not be that bad despite of the fragmenta
 With all this said the genome assembly may be an interesting point of further study in the future. The assembly seems to be of decent quality and it is doubtfull that it discredited the other results, but it would be interesting to see what effect it would have on the other results if the genome assembly had only 1 contig. 
 
 ![Figure 1. Full data output from QUAST](https://github.com/HampusSoderberg/genome_analysis/blob/master/quast_output.png)
+Figure 1. Full data output from QUAST
+
+![Figure 2](https://github.com/HampusSoderberg/genome_analysis/blob/master/QUAST.png)
+Figure 2. Plot of the cumulative length of the contigs, sorted from long to short.
 
 ## 2.2 Transcriptome trimming using "fastqc"
 The trimming of the transcriptome seems to have worked very well. In figure 3 the untrimmed transcriptome is shown. It has a decent quality already but becomes troubling towards the end of the read. In figure 4, the same transcriptome read after trimming, this issue is almost entirely resolved. From what is shown here there should be no reason to worry about the quality of the transcriptome in the rest of the pipeline. 
