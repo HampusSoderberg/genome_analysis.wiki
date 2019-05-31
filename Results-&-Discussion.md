@@ -13,5 +13,14 @@ However the quality of the assembly may not be that bad despite of the fragmenta
 
 With all this said the genome assembly may be an interesting point of further study in the future. The assembly seems to be of decent quality and it is doubtfull that it discredited the other results, but it would be interesting to see what effect it would have on the other results if the genome assembly had only 1 contig. 
 
+INSERT FIGURE 1 AND 2
+
 ## 2.2 Transcriptome trimming using "fastqc"
+The trimming of the transcriptome seems to have worked very well. In figure 3 the untrimmed transcriptome is shown. It has a decent quality already but becomes troubling towards the end of the read. In figure 4, the same transcriptome read after trimming, this issue is almost entirely resolved. From what is shown here there should be no reason to worry about the quality of the transcriptome in the rest of the pipeline. 
+
+It is however worth noting that trimming was only done on one of the transcriptome reads. The others was trimmed to begin with and as such the quality of them were not controled but rather assumed to be good.
+
+INSERT FIGURE 3 AND 4
+
+## 2.3 Differential expression analysis & functional annotation
  
