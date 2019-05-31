@@ -2,8 +2,8 @@
 This project had the goal of assembling a draft genome for the Durian fruit (Durio zibethinus), which originates from southeast Asia and is known for its sulfur and onion like odor. The fruit carries quite a significant economical value and further study of the plant, its genome and causes of its very distinct odor and smell is definitely warranted.
 
 # 2. Pipeline
-## 2.1 Short overview
-This pipeline consist of quite a few steps that will be summarized here and further explained later. The data the project had to work with was 
+## 2.1 The data
+The data the project had to work with was 
 * Pacbio sequences, i.e long reads
 * Illumina paired end sequences, i.e short reads
 * Illumina paired end transcriptome sequences. Most of the transcriptome reads was trimmed at the start, but one pair of reads was untrimmed and therefor needed trimming. 
