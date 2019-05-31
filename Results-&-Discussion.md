@@ -16,6 +16,7 @@ With all this said the genome assembly may be an interesting point of further st
 ![Figure 1. Full data output from QUAST](https://github.com/HampusSoderberg/genome_analysis/blob/master/quast_output.png)
 Figure 1. Full data output from QUAST
 
+
 ![Figure 2](https://github.com/HampusSoderberg/genome_analysis/blob/master/QUAST.png)
 Figure 2. Plot of the cumulative length of the contigs, sorted from long to short.
 
