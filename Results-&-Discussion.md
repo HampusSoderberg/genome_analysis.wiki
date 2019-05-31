@@ -32,3 +32,6 @@ One hope of this analysis was to find some gene that could explain the distinct 
 * In the leaf there was overexpression of "alcohol dehydrogenase" which is related to energy production and conversion. Which seems reasonable in the leaf where photosynthesis occurs. 
 
 * In both the stem and roots there was overexpression of proteins related to the cellwall, which also seems very reasonable.
+
+
+INSERT FIGURE 5 AND 6
