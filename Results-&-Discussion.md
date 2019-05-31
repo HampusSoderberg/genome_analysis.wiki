@@ -23,4 +23,12 @@ It is however worth noting that trimming was only done on one of the transcripto
 INSERT FIGURE 3 AND 4
 
 ## 2.3 Differential expression analysis & functional annotation
- 
+The differential expression analysis produced two plots, a heatmap seen in figure 5 and a pca seen in figure 6. The heatmap shows the top 35 differentially expressed genes and how relatively expressed they are. The depth of the color shows how over or underexpressed the gene is, where red is over and blue is under, which means that white is average. The functional annotation with "eggNOG-mapper" shows the function of the protein expressed by the genes. In this way the function of differently expressed genes could be known in different parts of the fruit, further increasing the understanding of the fruit.
+
+One hope of this analysis was to find some gene that could explain the distinct smell and taste of the fruit, but no such gene was found. In general most proteins had unknown functions where further research gave close to no information, but some interesting results was found.
+
+* In the aril there was overexpression of genes coding for proteins related to stress, two heat induced (Hsp20/alpha crystallin family) and one universal, as well as some transcription factors.
+
+* In the leaf there was overexpression of "alcohol dehydrogenase" which is related to energy production and conversion. Which seems reasonable in the leaf where photosynthesis occurs. 
+
+* In both the stem and roots there was overexpression of proteins related to the cellwall, which also seems very reasonable.
