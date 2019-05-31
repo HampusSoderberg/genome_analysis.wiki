@@ -136,4 +136,4 @@ A quality control of the transcriptomes was also performed. A comparison between
 ## 2.8 Biological conclusions
 To try and draw some biological conclusions we needed to take a closer look on the amino acid sequences produced by "Maker2" and perform some functional annotation. This was done with the online software "eggNOG-mapper", which performs functional annotation based on fast orthology assignments using clusters and phylogenies.
 
-### This is not the conclusions section but I will draw some anyway because I need to work on the presentation
+The "eggNOG-mapper" also indirectly helped with making some biological conclusions. In the differential expression analysis a heatmap over the top 35 differentially expressed genes was created. With the results of the "eggNOG-mapper" it is possible to see which proteins are over- and underexpressed in the different parts of the fruit, which is further seen in the result section of this wiki. 
