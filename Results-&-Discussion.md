@@ -18,6 +18,7 @@ With all this said the genome assembly may be an interesting point of further st
 Figure 1. Full data output from QUAST
 
 
+
 ![Figure 2](https://github.com/HampusSoderberg/genome_analysis/blob/master/QUAST.png)
 Figure 2. Plot of the cumulative length of the contigs, sorted from long to short.
 
@@ -26,7 +27,13 @@ The trimming of the transcriptome seems to have worked very well. In figure 3 th
 
 It is however worth noting that trimming was only done on one of the transcriptome reads. The others was trimmed to begin with and as such the quality of them were not controled but rather assumed to be good.
 
-INSERT FIGURE 3 AND 4
+![Figure 3](https://github.com/HampusSoderberg/genome_analysis/blob/master/untrimmed.png)
+
+Figure 3. Quality control of the untrimmed transcriptome read.
+
+
+![Figure 4](https://github.com/HampusSoderberg/genome_analysis/blob/master/trimmed.png)
+Figure 4. Quality control of the trimmed transcriptome read.
 
 ## 2.3 Differential expression analysis & functional annotation
 The differential expression analysis produced two plots, a heatmap seen in figure 5 and a pca seen in figure 6. The heatmap shows the top 35 differentially expressed genes and how relatively expressed they are. The depth of the color shows how over or underexpressed the gene is, where red is over and blue is under, which means that white is average. The functional annotation with "eggNOG-mapper" shows the function of the protein expressed by the genes. In this way the function of differently expressed genes could be known in different parts of the fruit, further increasing the understanding of the fruit.
@@ -40,4 +47,9 @@ One hope of this analysis was to find some gene that could explain the distinct 
 * In both the stem and roots there was overexpression of proteins related to the cellwall, which also seems very reasonable.
 
 
-INSERT FIGURE 5 AND 6
+![Figure 5](https://github.com/HampusSoderberg/genome_analysis/blob/master/Rplot.png)
+
+Figure 5. Heatmap over the top 35 differentially expressed genes.
+
+![Figure 6](https://github.com/HampusSoderberg/genome_analysis/blob/master/Rplot01.png)
+Figure 6. pca from the differential expression analysis. The dot on furthest to the top is the leaf, the one to the right is the aril, the furthest to the bottom is the stem and the one right above that is the roots.
